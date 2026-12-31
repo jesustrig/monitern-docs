@@ -1,0 +1,21 @@
+---
+title: Investigar un pico
+description: Interpreta una incidencia y compárala con la actividad habitual.
+---
+
+Empieza por el servidor, no por el punto más alto de la gráfica. Comprueba el intervalo de tiempo y cuántas muestras se guardaron.
+
+<a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/panel.webp'}><img src={import.meta.env.BASE_URL.replace(/\/$/, '') + '/panel.webp'} alt="MoniTern con Atlas, Boreal, Cirrus y Delta" /></a>
+
+*Captura real de Tern con datos simulados. Pulsa la imagen para ampliarla.*
+
+## ¿Qué pasó en Atlas?
+
+1. Selecciona **Atlas**. Cambia la vista en vivo por un intervalo que cubra el pico.
+2. Compara la media y el máximo con el periodo anterior. Un máximo alto por sí solo no indica carga sostenida.
+3. Abre **Incidencias** y revisa las lecturas guardadas. Compara CPU, actividad de disco y presión de memoria en el mismo instante.
+4. Revisa los procesos registrados. Un proceso al 200 % de CPU ocupa aproximadamente dos hilos lógicos. El histórico recoge una selección de procesos, no todos los comandos.
+
+## Probar las notificaciones
+
+[Prueba la entrega en el escritorio](../notifications/) o [simula un ciclo de CPU](../simulations/) para practicar la investigación sin generar carga en Atlas.

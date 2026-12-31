@@ -1,0 +1,48 @@
+---
+title: "Installation"
+description: "Verify the release archive and install MoniTern in Tern."
+---
+
+For a repeatable installation, use the **1.0.1 release archive**. If the plugin is already installed, follow [the update guide](../update/).
+
+## Requirements
+
+- **Computer running Tern**. Tested on Linux with Tern 1.0.7. Make sure the `tern` command is available. Python 3 runs local helpers.
+- **Monitored machines**. Linux with `/proc`, `sh` and `awk`. Missing utilities or permissions can limit individual metrics.
+- **SSH**. Install the OpenSSH client locally for remote servers. [Encrypted keys](../keys/) need additional tools for the built-in prompt.
+
+## Install the release
+
+From the [release assets](https://github.com/jesustrig/monitern/releases/tag/v1.0.1), download **both** files below into an empty directory. Do not use the automatically generated source archive.
+
+- [monitern-1.0.1.tar.gz](https://github.com/jesustrig/monitern/releases/download/v1.0.1/monitern-1.0.1.tar.gz)
+- [monitern-1.0.1.tar.gz.sha256](https://github.com/jesustrig/monitern/releases/download/v1.0.1/monitern-1.0.1.tar.gz.sha256)
+
+Open a terminal in that directory. The commands stop if verification or extraction fails.
+
+~~~sh
+sha256sum -c monitern-1.0.1.tar.gz.sha256 &&
+  tar -xzf monitern-1.0.1.tar.gz &&
+  tern plugin install ./monitern
+~~~
+
+If the checksum fails, discard the download and get both files from the same release.
+
+## Install from GitHub
+
+As an alternative, clone the default branch and install from the local checkout. Its code may differ from 1.0.1. Use this instead of the archive, not after it.
+
+~~~sh
+git clone https://github.com/jesustrig/monitern.git &&
+  tern plugin install ./monitern
+~~~
+
+## Open your first block
+
+Run `tern plugin list`. Check the version and look for `monitern` with status `ready`. In Tern press **Ctrl + Shift + P**, search for **MoniTern** and choose the new block action, not the server file editor.
+
+[Check your first readings](../first/)
+
+## Update or uninstall
+
+[Back up your data, update or revert](../update/)

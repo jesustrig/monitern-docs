@@ -1,0 +1,154 @@
+---
+import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+
+const es = Astro.currentLocale === 'es';
+const label = es ? 'Ampliar captura' : 'Enlarge screenshot';
+---
+
+<MarkdownContent><slot /></MarkdownContent>
+<dialog id="screenshots" aria-label={es ? 'Capturas' : 'Screenshots'} data-label={label} data-pagefind-ignore>
+  <div class="controls">
+    <div class="steps">
+      <button type="button" data-step="-1" aria-label={es ? 'Captura anterior' : 'Previous screenshot'}>←</button>
+      <span class="count"></span>
+      <button type="button" data-step="1" aria-label={es ? 'Captura siguiente' : 'Next screenshot'}>→</button>
+    </div>
+    <button type="button" class="zoom" aria-pressed="false">{es ? 'Ampliar' : 'Zoom'}</button>
+    <button type="button" class="close" autofocus>{es ? 'Cerrar' : 'Close'} <kbd>Esc</kbd></button>
+  </div>
+  <div class="stage" role="region" aria-labelledby="capture-caption" tabindex="0"></div>
+  <div id="capture-caption" aria-live="polite" aria-atomic="true"></div>
+</dialog>
+
+<script>
+  const search = document.querySelector('site-search button[data-open-modal]');
+  const shortcut = search?.querySelector('kbd');
+  if (search && shortcut) {
+    // Astro collapses the boundaries between the label and adjacent keycaps.
+    shortcut.before(' ');
+    shortcut.lastElementChild?.before(' ');
+    search.setAttribute('aria-label', search.textContent.trim());
+  }
+
+  const viewer = document.querySelector<HTMLDialogElement>('#screenshots')!;
+  const stage = viewer.querySelector<HTMLElement>('.stage')!;
+  const caption = viewer.querySelector('#capture-caption')!;
+  const zoom = viewer.querySelector<HTMLButtonElement>('.zoom')!;
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>('main .sl-markdown-content img'));
+  let index = 0;
+
+  function setZoom(active: boolean) {
+    stage.classList.toggle('zoomed', active);
+    zoom.setAttribute('aria-pressed', String(active));
+    stage.scrollTo(0, 0);
+  }
+
+  function show(position: number) {
+    index = (position + images.length) % images.length;
+    const source = images[index];
+    const image = new Image();
+    image.alt = source.alt;
+    image.src = source.currentSrc || source.src;
+    stage.replaceChildren(image);
+    if (images.length > 1) viewer.querySelector('.count')!.textContent = `${index + 1} / ${images.length}`;
+    caption.textContent = source.alt;
+    setZoom(false);
+  }
+
+  images.forEach((image, i) => {
+    const link = image.closest('a');
+    const trigger: HTMLElement = link || document.createElement('button');
+    if (!link) {
+      trigger.setAttribute('type', 'button');
+      image.replaceWith(trigger);
+      trigger.append(image);
+    }
+    trigger.classList.add('capture-trigger');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-label', `${viewer.dataset.label}: ${image.alt}`);
+    trigger.addEventListener('click', (event) => {
+      if (link && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+      event.preventDefault();
+      show(i);
+      viewer.showModal();
+    });
+  });
+
+  if (images.length < 2) viewer.querySelector('.steps')!.remove();
+  viewer.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+    button.onclick = () => show(index + Number(button.dataset.step));
+  });
+  viewer.querySelector<HTMLButtonElement>('.close')!.onclick = () => viewer.close();
+  zoom.onclick = () => {
+    setZoom(!stage.classList.contains('zoomed'));
+    stage.focus();
+  };
+  viewer.onkeydown = (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'k') viewer.close();
+      return;
+    }
+    if (images.length < 2 || (event.target === stage && stage.classList.contains('zoomed'))) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(index + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  };
+</script>
+
+<style>
+  :global(html:has(#screenshots[open])) { overflow: hidden; }
+  :global(main .capture-trigger) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  :global(main .capture-trigger img) { display: block; max-width: 100%; height: auto; }
+  :global(main .capture-trigger:is(:hover, :focus-visible)), #screenshots :focus-visible {
+    outline: 2px solid var(--ink-link);
+    outline-offset: 2px;
+  }
+  #screenshots[open] {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(.5rem, 2vw, 1.5rem);
+    gap: .75rem;
+    border: none;
+    color: var(--sl-color-white);
+    background: var(--sl-color-bg);
+  }
+  .controls, .steps { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+  .controls { justify-content: flex-end; }
+  .steps { margin-right: auto; font-variant-numeric: tabular-nums; }
+  button {
+    font: inherit;
+    font-size: .9rem;
+    color: inherit;
+    background: var(--sl-color-bg-nav);
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: .45rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: .3rem .65rem;
+    cursor: pointer;
+  }
+  button:hover, button[aria-pressed=true] { background: var(--sl-color-accent-low); border-color: var(--ink-link); }
+  button[data-step] { font-size: 1.25rem; }
+  kbd { font-size: .8em; margin-left: .4em; }
+  .stage { display: flex; min-width: 0; overflow: auto; overscroll-behavior: contain; }
+  .stage :global(img) { margin: auto; flex: none; width: 100%; height: 100%; object-fit: contain; }
+  .zoomed :global(img) { width: auto; min-width: 175%; height: auto; max-width: none; align-self: flex-start; }
+  #capture-caption { text-align: center; font-size: .95rem; line-height: 1.4; }
+  @media (max-width: 30rem) { kbd { display: none; } }
+</style>

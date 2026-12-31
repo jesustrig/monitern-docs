@@ -1,0 +1,46 @@
+---
+title: "Connect over SSH"
+description: "Connect a Linux server using your existing OpenSSH configuration."
+---
+
+Use a trusted alias on the computer running Tern. You do not need to open a terminal on the VPS first. Use a dedicated account with the least privileges needed.
+
+## Create an alias
+
+If you already use `ssh atlas-prod`, keep your existing entry. Otherwise add the following to `~/.ssh/config` before general defaults such as `Host *`. Replace the example hostname, user and key path.
+
+~~~text
+Host atlas-prod
+    HostName atlas.example.org
+    User monitor
+    Port 22
+    IdentityFile ~/.ssh/id_atlas
+    IdentitiesOnly yes
+~~~
+
+For a different port, change `Port` here, not in the MoniTern alias. Inspect the resolved settings without connecting:
+
+~~~sh
+ssh -G atlas-prod | grep -E '^(hostname|user|port|identityfile) '
+~~~
+
+## Verify the server
+
+Obtain the server host key fingerprint from a trusted source, such as your provider’s console. Run the command below and accept the host key only if the fingerprints match. A successful command exits silently.
+
+~~~sh
+ssh atlas-prod true
+~~~
+
+If you are prompted for the remote account password, set up public key authentication first. A local key passphrase is different and can be handled by the [private agent](../keys/).
+
+## Add Atlas to MoniTern
+
+1. Open **A → Servers → Add server** and leave **This server** off.
+2. Set **Display name** to `Atlas` and **SSH alias** to `atlas-prod`. Do not paste a full command, user name or port.
+3. Leave **Protected key** empty for ordinary OpenSSH authentication. To use the built-in prompt, enter `id_atlas` instead.
+4. Confirm and save. Check for **Online** and fresh readings. If needed, [diagnose the connection](../connection/).
+
+## Unlock an encrypted key
+
+If Atlas is locked, use **Unblock**. Read about [the system dialog and shared keys](../keys/) before entering your passphrase.

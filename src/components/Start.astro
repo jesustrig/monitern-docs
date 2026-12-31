@@ -1,0 +1,41 @@
+---
+const es = Astro.currentLocale === 'es';
+const t = (en: string, spanish: string) => es ? spanish : en;
+const root = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const guide = root + (es ? 'es/' : '');
+const topics = [
+  ['ssh',t('Connect over SSH','Conectar por SSH')],
+  ['panel',t('Read the dashboard','Leer el panel')],
+  ['notifications',t('Test alerts','Probar alertas')],
+  ['settings',t('Keyboard shortcuts','Atajos de teclado')],
+  ['help',t('Troubleshooting','Resolver problemas')],
+];
+const cases = [
+  ['fleet',t('Servers','Servidores'),t('Show four VPS in one block','Ver cuatro VPS en un bloque'),t('Arrange the grid and choose which servers to record.','Ordena la cuadrícula y elige qué equipos guardan histórico.')],
+  ['dashboard',t('Incidents','Incidencias'),t('What caused the CPU spike?','¿Qué pasó durante el pico de CPU?'),t('Compare readings and check which processes were running.','Compara las lecturas y revisa qué procesos estaban activos.')],
+  ['forecast',t('Storage','Almacenamiento'),t('When could the disk fill up?','¿Cuándo podría llenarse el disco?'),t('Check coverage before relying on the forecast.','Comprueba si hay datos suficientes para confiar en la previsión.')],
+  ['reports','Carly',t('Get a daily report','Recibir un informe diario'),t('Choose a schedule and decide when to use AI.','Elige la hora y decide cuándo utilizar IA.')],
+];
+---
+<div class="portal not-content">
+  <div class="intro">
+    <div>
+      <div class="edition"><svg width="40" height="18" viewBox="0 0 40 18" aria-hidden="true"><path d="M0 10h10l4-7 6 13 5-10 3 4h12" fill="none" stroke="currentColor" stroke-width="2"/></svg> {t('Field guide','Guía práctica')} / v1.0.1</div>
+      <h1>{t('Your servers,','Tus servidores,')}<br/><em>{t('inside Tern.','dentro de Tern.')}</em></h1>
+      <p>{t('Monitor up to 32 Linux machines over SSH. Keep history on your computer without installing agents on your servers.','Supervisa hasta 32 equipos Linux por SSH. Guarda el histórico en tu ordenador sin instalar agentes en tus servidores.')}</p>
+      <div class="actions"><a class="start" href={guide+'install/'}>{t('Install MoniTern','Instalar MoniTern')} <span aria-hidden="true">→</span></a><a href="#guides">{t('Browse guides','Explorar guías')} ↓</a></div>
+    </div>
+    <figure>
+      <a href={root+'preview.webp'}><img width="1360" height="676" src={root+'preview.webp'} alt={t('Enlarge the four-server dashboard','Ampliar el panel de cuatro servidores')}/></a>
+      <figcaption>{t('Live view · Simulated data','Vista en vivo · Datos simulados')}<a href={guide+'panel/'}>{t('Read the metrics','Interpretar métricas')} →</a></figcaption>
+    </figure>
+  </div>
+  <nav class="quick" aria-label={t('Shortcuts','Accesos rápidos')}>
+    {topics.map(([slug,label])=><a href={guide+slug+'/'}>{label}</a>)}
+  </nav>
+  <h2 id="guides">{t('What do you need to do?','¿Qué quieres hacer?')}</h2>
+  <nav class="cases" aria-labelledby="guides">
+    {cases.map(([slug,category,title,detail])=><a href={guide+slug+(slug.includes('#')?'':'/')}><span class="category">{category}</span><strong>{title} <span aria-hidden="true">→</span></strong><span>{detail}</span></a>)}
+  </nav>
+  <p class="reference">{t('Using Carly?','¿Usas Carly?')} <a href={guide+'tools/'}>{t('See all 15 query tools','Consulta las 15 herramientas disponibles')} →</a></p>
+</div>

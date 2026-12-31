@@ -1,0 +1,31 @@
+---
+title: "Ask Carly"
+description: "Choose between a one-off question, a local report and a recurring summary."
+---
+
+For a question about a spike, use Carly in Tern. For the same numbers every morning, [schedule a classic report](../reports/) without a model. Monitoring, history and desktop alerts work without AI.
+
+## Check coverage first
+
+Keep MoniTern open and confirm that the server appears in the grid. Open Carly with a model configured in Tern. Copy this question and replace Atlas with the [server name Carly sees](../tools/#server-names-in-carly). It may differ from the name on the card.
+
+~~~text wrap
+Use only MoniTern. Do not run commands or connect over SSH.
+How much of the last hour did you observe on Atlas?
+Give the exact times, time zone, gaps and CPU sample count.
+Separate the average from the peak. Flag missing data.
+~~~
+
+Compare the times with **History → 1 h**. If only ten minutes were recorded, the average describes those ten minutes. [Intervals with data](../coverage/) do not measure service uptime.
+
+## Explain an incident
+
+Open a [real incident](../incidents/) and select **Analyze with Carly**, or copy an investigation from the [prompt library](../prompts/). Check that the reply identifies the right server and event before accepting any explanation.
+
+## Schedule a report
+
+Use **Settings → Reports**. [Preview a report](../reports/) before [automating delivery](../automation/). Asking for a summary in chat does not by itself configure MoniTern’s schedule.
+
+:::caution[Privacy]
+The [query tools](../tools/) read local data. Chat and AI reports can send server names and readings to your provider. Process history access is off by default. A prompt is not a permission boundary. For local output without a model, use Classic outside the chat. [Security and privacy](https://github.com/jesustrig/monitern/blob/main/SECURITY.md).
+:::

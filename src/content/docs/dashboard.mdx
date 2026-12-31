@@ -1,0 +1,21 @@
+---
+title: Investigate a spike
+description: Read an incident and compare it with normal activity.
+---
+
+Start with the server, not the tallest point on a graph. Check the time range and how many samples were recorded.
+
+<a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/preview.webp'}><img src={import.meta.env.BASE_URL.replace(/\/$/, '') + '/preview.webp'} alt="MoniTern showing Atlas, Boreal, Cirrus and Delta" /></a>
+
+*Real Tern screenshot with simulated data. Select the image to enlarge it.*
+
+## What happened on Atlas?
+
+1. Select **Atlas**. Switch from live data to a time range that covers the spike.
+2. Compare the mean and the maximum with the previous period. A high maximum alone does not mean sustained load.
+3. Open **Incidents** and inspect the saved readings. Compare CPU, disk activity and memory pressure at the same time.
+4. Check recorded processes. A process using 200% CPU occupies roughly two logical cores. The list records selected processes, not every command.
+
+## Test notifications
+
+[Test desktop delivery](../notifications/) or [simulate a CPU cycle](../simulations/) to practise the investigation without putting Atlas under load.

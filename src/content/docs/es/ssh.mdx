@@ -1,0 +1,46 @@
+---
+title: "Conectar por SSH"
+description: "Conecta un servidor Linux mediante tu configuración de OpenSSH."
+---
+
+Usa un alias de confianza en el ordenador donde ejecutas Tern. No necesitas abrir antes una terminal en el VPS. Utiliza una cuenta dedicada con los permisos mínimos necesarios.
+
+## Crear un alias
+
+Si ya utilizas `ssh atlas-prod`, conserva tu entrada. En caso contrario, añade este ejemplo a `~/.ssh/config` antes de reglas generales como `Host *`. Sustituye el dominio, el usuario y la ruta de la clave.
+
+~~~text
+Host atlas-prod
+    HostName atlas.example.org
+    User monitor
+    Port 22
+    IdentityFile ~/.ssh/id_atlas
+    IdentitiesOnly yes
+~~~
+
+Si usas otro puerto, cambia `Port` aquí, no en el alias de MoniTern. Consulta los valores efectivos sin abrir la conexión:
+
+~~~sh
+ssh -G atlas-prod | grep -E '^(hostname|user|port|identityfile) '
+~~~
+
+## Verificar el servidor
+
+Obtén la huella de la clave del servidor por un canal de confianza, como la consola de tu proveedor. Ejecuta este comando y acepta la clave solo si coincide. Si funciona, termina sin imprimir nada.
+
+~~~sh
+ssh atlas-prod true
+~~~
+
+Si te pide la contraseña de la cuenta remota, configura primero la autenticación por clave pública. La passphrase de tu clave local es distinta y puede gestionarla el [agente privado](../keys/).
+
+## Añadir Atlas a MoniTern
+
+1. Abre **A → Servidores → Añadir servidor** y desmarca **Este equipo**.
+2. Escribe `Atlas` en **Nombre visible** y `atlas-prod` en **Alias SSH**. No pegues el comando entero, el usuario ni el puerto.
+3. Deja **Clave protegida** vacía para la autenticación habitual de OpenSSH. Si quieres el diálogo integrado, indica `id_atlas`.
+4. Acepta y guarda. Comprueba el estado **En línea** y las nuevas lecturas. Si no aparecen, [diagnostica la conexión](../connection/).
+
+## Desbloquear una clave cifrada
+
+Si Atlas está bloqueado, pulsa **Desbloquear**. Consulta [el diálogo del sistema y las claves compartidas](../keys/) antes de introducir la passphrase.

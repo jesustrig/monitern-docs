@@ -1,0 +1,50 @@
+---
+title: "Compare the five views"
+description: "Switch between five screenshots of the same four servers."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Select a tab to compare the same four simulated servers at the same window size. Each screenshot is a separate live reading. Compare which sections are visible, not the exact numbers.
+
+<Tabs>
+  <TabItem label="Automatic">
+
+![Four servers in Tern using Automatic](./images/en-auto.webp)
+
+Start here if you resize Tern often. With four servers and this much height, the monitor picks Normal. A single server gets Full.
+
+  </TabItem>
+  <TabItem label="Full">
+
+![Four servers in Tern using Full](./images/en-full.webp)
+
+For a closer look, check the hostname, all reported volumes and network totals. The extra rows can push processes below the fold. Open one server to give it more room.
+
+  </TabItem>
+  <TabItem label="Normal">
+
+![Four servers in Tern using Normal](./images/en-normal.webp)
+
+Keep the core bars, network and disk charts, and a short process list. Unlike Automatic, this selection stays in Normal when you resize.
+
+  </TabItem>
+  <TabItem label="Compact">
+
+![Four servers in Tern using Compact](./images/en-compact.webp)
+
+Keep the CPU chart, memory and disk meters and network rates. The grid omits core bars, process rows and disk activity.
+
+  </TabItem>
+  <TabItem label="Minimal">
+
+![Four servers in Tern using Minimal](./images/en-minimal.webp)
+
+Scan connection status, CPU, RAM and the first visible disk without charts. Select a server for the full reading.
+
+  </TabItem>
+</Tabs>
+
+## Try it in Tern
+
+Choose Automatic and reduce the block height. The monitor can hide sections before switching to Compact or Minimal. If you need core bars more than process rows, [adjust what disappears first](../appearance/). Changing the view does not pause collection.

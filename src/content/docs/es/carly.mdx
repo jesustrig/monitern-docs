@@ -1,0 +1,31 @@
+---
+title: "Consultar a Carly"
+description: "Elige entre una pregunta puntual, un informe local y un resumen periódico."
+---
+
+Para investigar un pico concreto, pregunta a Carly en Tern. Si quieres recibir las mismas cifras cada mañana, [programa un informe clásico](../reports/) sin modelo. La monitorización, el histórico y los avisos funcionan sin IA.
+
+## Comprobar la cobertura
+
+Deja abierto MoniTern y comprueba que el servidor aparece en la cuadrícula. Abre Carly con un modelo configurado en Tern. Copia esta pregunta y sustituye Atlas por el [nombre que ve Carly](../tools/#nombres-de-servidor-en-carly). Puede ser distinto del que aparece en la tarjeta.
+
+~~~text wrap
+Usa solo MoniTern. No ejecutes comandos ni te conectes por SSH.
+¿Cuánto tiempo de la última hora se observó en Atlas?
+Indica horas exactas, zona horaria, huecos y muestras de CPU.
+Distingue media y máximo. Señala los datos que falten.
+~~~
+
+Contrasta las horas con **Histórico → 1 h**. Si solo se registraron diez minutos, la media describe esos diez minutos. Los [intervalos con datos](../coverage/) no miden la disponibilidad del servicio.
+
+## Explicar una incidencia
+
+Abre una [incidencia real](../incidents/) y pulsa **Analizar con Carly**, o copia una investigación de la [biblioteca de prompts](../prompts/). Comprueba que la respuesta identifica el servidor y el evento correctos antes de aceptar una explicación.
+
+## Programar un informe
+
+Entra en **Ajustes → Informes**. [Prueba el informe](../reports/) antes de [automatizar la entrega](../automation/). Pedir un resumen en el chat no configura por sí solo la programación de MoniTern.
+
+:::caution[Privacidad]
+Las [herramientas de consulta](../tools/) leen datos locales. El chat y los informes con IA pueden enviar nombres de servidor y lecturas al proveedor. El acceso al histórico de procesos está desactivado por defecto. Un prompt no limita permisos. Para obtener un resultado local sin modelo, usa Clásico fuera del chat. [Seguridad y privacidad](https://github.com/jesustrig/monitern/blob/main/SECURITY.md).
+:::

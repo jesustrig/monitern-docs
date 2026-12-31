@@ -1,0 +1,50 @@
+---
+title: "Comparar las cinco vistas"
+description: "Alterna entre cinco capturas de los mismos cuatro servidores."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Elige una pestaña para comparar los mismos cuatro servidores simulados con la misma ventana. Las capturas son de instantes distintos. Fíjate en las secciones visibles, no en las pequeñas variaciones de las cifras.
+
+<Tabs>
+  <TabItem label="Automática">
+
+![Cuatro servidores en Tern en vista Automática](../images/es-auto.webp)
+
+Empieza aquí si cambias de tamaño con frecuencia. Con cuatro equipos y esta altura, el monitor elige Normal. Con un solo servidor utiliza Completa.
+
+  </TabItem>
+  <TabItem label="Completa">
+
+![Cuatro servidores en Tern en vista Completa](../images/es-full.webp)
+
+Para investigar, consulta el nombre del equipo, los volúmenes disponibles y los totales de red. Las filas adicionales pueden dejar los procesos fuera de pantalla. Abre un solo servidor para darle más espacio.
+
+  </TabItem>
+  <TabItem label="Normal">
+
+![Cuatro servidores en Tern en vista Normal](../images/es-normal.webp)
+
+Conserva las barras por núcleo, las gráficas de red y disco y una lista breve de procesos. A diferencia de Automática, mantiene el modo Normal al cambiar el tamaño.
+
+  </TabItem>
+  <TabItem label="Compacta">
+
+![Cuatro servidores en Tern en vista Compacta](../images/es-compact.webp)
+
+Conserva la gráfica de CPU, las barras de RAM y disco y las velocidades de red. Prescinde de las barras por núcleo, la tabla de procesos y la actividad de disco.
+
+  </TabItem>
+  <TabItem label="Mínima">
+
+![Cuatro servidores en Tern en vista Mínima](../images/es-minimal.webp)
+
+Revisa estado, CPU, RAM y el primer disco si está visible, sin gráficas. Pulsa un servidor para obtener la lectura completa.
+
+  </TabItem>
+</Tabs>
+
+## Pruébalo en Tern
+
+Selecciona Automática y reduce la altura del bloque. El monitor puede ocultar secciones antes de pasar a Compacta o Mínima. Si te interesan más los núcleos que la lista de procesos, [ajusta qué se oculta primero](../appearance/). Cambiar de vista no pausa la recopilación.
