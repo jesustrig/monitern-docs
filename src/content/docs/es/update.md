@@ -13,7 +13,7 @@ La versión 1.0.1 reorganiza el código. Desde la 1.0.0 no necesitas migrar dato
 
 ## Sustituir el código
 
-Descarga y verifica el [paquete de la release](../install/). Tras extraerlo, ejecuta estos comandos desde la carpeta que contiene el directorio `monitern` extraído.
+Descarga y verifica el [paquete de la versión estable](../install/#instalar-la-versión-estable). Extráelo, pero omite el comando de primera instalación. Ejecuta estos comandos desde la carpeta que contiene el directorio `monitern` extraído.
 
 ~~~sh
 tern plugin install ./monitern --force && tern plugin list

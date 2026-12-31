@@ -13,7 +13,7 @@ Version 1.0.1 reorganizes the code. Upgrading from 1.0.0 requires no data migrat
 
 ## Replace the code
 
-Download and verify the [release package](../install/). After extracting it, run these commands from the directory containing the extracted `monitern` folder.
+Download and verify the [release package](../install/#install-the-release). Extract it, but skip the fresh install command. Run these commands from the directory containing the extracted `monitern` folder.
 
 ~~~sh
 tern plugin install ./monitern --force && tern plugin list

@@ -1,15 +1,25 @@
 ---
 title: "Instalación"
-description: "Verifica el paquete de la versión estable e instala MoniTern en Tern."
+description: "Instala MoniTern directamente desde GitHub, verifica el paquete de una versión o usa una copia local."
 ---
 
-Para instalar exactamente la **versión 1.0.1**, usa el paquete de la release. Si ya tienes el plugin, sigue la [guía de actualización](../update/).
+Elige **un solo método** de instalación. Si ya tienes MoniTern, sigue la [guía de actualización](../update/).
 
 ## Requisitos
 
 - **Equipo con Tern**. Probado en Linux con Tern 1.0.7. Comprueba que tienes el comando `tern` disponible. Los asistentes locales usan Python 3.
 - **Equipos monitorizados**. Linux con `/proc`, `sh` y `awk`. Si faltan herramientas o permisos, algunas métricas pueden no estar disponibles.
 - **SSH**. Instala el cliente OpenSSH local para servidores remotos. El diálogo de [claves cifradas](../keys/) requiere herramientas adicionales.
+
+## Instalar desde GitHub
+
+Para la instalación rápida, comprueba que tienes Git en el `PATH` y ejecuta:
+
+~~~sh
+tern plugin install github.com/jesustrig/monitern
+~~~
+
+Tern descarga el código actual de la rama `main`. No necesitas clonar el repositorio antes. Si quieres instalar exactamente la **versión 1.0.1**, usa el paquete de la versión estable.
 
 ## Instalar la versión estable
 
@@ -28,13 +38,18 @@ sha256sum -c monitern-1.0.1.tar.gz.sha256 &&
 
 Si la suma no coincide, descarta la descarga y obtén ambos archivos de la misma versión.
 
-## Instalar desde GitHub
+## Instalar desde una copia local
 
-Como alternativa, clona la rama principal e instala desde la copia local. Su contenido puede diferir de la 1.0.1. Elige este método o el paquete, no ambos.
+Si ya tienes una copia de confianza, ejecuta `tern plugin install .` en la carpeta que contiene `plugin.toml`. Si quieres conservar una copia para revisarla, clona primero el repositorio:
 
 ~~~sh
-git clone https://github.com/jesustrig/monitern.git &&
-  tern plugin install ./monitern
+git clone https://github.com/jesustrig/monitern.git
+~~~
+
+Tras revisar el código, ejecuta este comando desde la carpeta que contiene el directorio `monitern`:
+
+~~~sh
+tern plugin install ./monitern
 ~~~
 
 ## Abrir el primer bloque

@@ -1,15 +1,25 @@
 ---
 title: "Installation"
-description: "Verify the release archive and install MoniTern in Tern."
+description: "Install MoniTern directly from GitHub, verify a release archive or use a local checkout."
 ---
 
-For a repeatable installation, use the **1.0.1 release archive**. If the plugin is already installed, follow [the update guide](../update/).
+Choose **one** installation method. If MoniTern is already installed, follow [the update guide](../update/).
 
 ## Requirements
 
 - **Computer running Tern**. Tested on Linux with Tern 1.0.7. Make sure the `tern` command is available. Python 3 runs local helpers.
 - **Monitored machines**. Linux with `/proc`, `sh` and `awk`. Missing utilities or permissions can limit individual metrics.
 - **SSH**. Install the OpenSSH client locally for remote servers. [Encrypted keys](../keys/) need additional tools for the built-in prompt.
+
+## Install from GitHub
+
+For a quick install, make sure Git is on your `PATH` and run:
+
+~~~sh
+tern plugin install github.com/jesustrig/monitern
+~~~
+
+Tern downloads the current `main` branch. You don't need to clone the repository first. To install exactly **1.0.1**, use the release archive instead.
 
 ## Install the release
 
@@ -28,13 +38,18 @@ sha256sum -c monitern-1.0.1.tar.gz.sha256 &&
 
 If the checksum fails, discard the download and get both files from the same release.
 
-## Install from GitHub
+## Install from a local checkout
 
-As an alternative, clone the default branch and install from the local checkout. Its code may differ from 1.0.1. Use this instead of the archive, not after it.
+If you already have a trusted checkout, run `tern plugin install .` in the folder containing `plugin.toml`. To keep a local copy for review, clone the repository first:
 
 ~~~sh
-git clone https://github.com/jesustrig/monitern.git &&
-  tern plugin install ./monitern
+git clone https://github.com/jesustrig/monitern.git
+~~~
+
+After reviewing the code, run this from the parent directory:
+
+~~~sh
+tern plugin install ./monitern
 ~~~
 
 ## Open your first block
