@@ -7,7 +7,7 @@ Elige **un solo método** de instalación. Si ya tienes MoniTern, sigue la [guí
 
 ## Requisitos
 
-- **Equipo con Tern**. Probado en Linux con Tern 1.0.7. Comprueba que tienes el comando `tern` disponible. Los asistentes locales usan Python 3.
+- **Equipo con Tern**. Probado en Linux con Tern 1.0.7 y 1.0.8. Comprueba que tienes el comando `tern` disponible. Los asistentes locales usan Python 3.
 - **Equipos monitorizados**. Linux con `/proc`, `sh` y `awk`. Si faltan herramientas o permisos, algunas métricas pueden no estar disponibles.
 - **SSH**. Instala el cliente OpenSSH local para servidores remotos. El diálogo de [claves cifradas](../keys/) requiere herramientas adicionales.
 
@@ -19,20 +19,20 @@ Para la instalación rápida, comprueba que tienes Git en el `PATH` y ejecuta:
 tern plugin install github.com/jesustrig/monitern
 ~~~
 
-Tern descarga el código actual de la rama `main`. No necesitas clonar el repositorio antes. Si quieres instalar exactamente la **versión 1.0.1**, usa el paquete de la versión estable.
+Tern descarga el código actual de la rama `main`. No necesitas clonar el repositorio antes. Si quieres instalar exactamente la **versión 1.0.2**, usa el paquete de la versión estable.
 
 ## Instalar la versión estable
 
-Descarga los **dos** archivos siguientes de [la release](https://github.com/jesustrig/monitern/releases/tag/v1.0.1) en una carpeta vacía. No uses el archivo de código fuente generado automáticamente.
+Descarga los **dos** archivos siguientes de [la release](https://github.com/jesustrig/monitern/releases/tag/v1.0.2) en una carpeta vacía. No uses el archivo de código fuente generado automáticamente.
 
-- [monitern-1.0.1.tar.gz](https://github.com/jesustrig/monitern/releases/download/v1.0.1/monitern-1.0.1.tar.gz)
-- [monitern-1.0.1.tar.gz.sha256](https://github.com/jesustrig/monitern/releases/download/v1.0.1/monitern-1.0.1.tar.gz.sha256)
+- [monitern-1.0.2.tar.gz](https://github.com/jesustrig/monitern/releases/download/v1.0.2/monitern-1.0.2.tar.gz)
+- [monitern-1.0.2.tar.gz.sha256](https://github.com/jesustrig/monitern/releases/download/v1.0.2/monitern-1.0.2.tar.gz.sha256)
 
 Abre una terminal en esa carpeta. Si falla la verificación o la extracción, no se ejecutará la instalación.
 
 ~~~sh
-sha256sum -c monitern-1.0.1.tar.gz.sha256 &&
-  tar -xzf monitern-1.0.1.tar.gz &&
+sha256sum -c monitern-1.0.2.tar.gz.sha256 &&
+  tar -xzf monitern-1.0.2.tar.gz &&
   tern plugin install ./monitern
 ~~~
 

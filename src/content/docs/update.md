@@ -5,7 +5,7 @@ description: "Protect your history before replacing the plugin."
 
 ## Back up your data
 
-Version 1.0.1 reorganizes the code. Upgrading from 1.0.0 requires no data migration. Keep a backup anyway.
+[MoniTern 1.0.2](https://github.com/jesustrig/monitern/releases/tag/v1.0.2) fixes first launch and history writes on Tern 1.0.8. It also supports Tern 1.0.7. No data migration is needed, but the update cannot restore samples that were never saved.
 
 1. Pause monitoring. In **Settings → Storage**, save the pending batch. Close all MoniTern blocks before copying files.
 2. Copy the entire data directory, not just servers.json. The usual Linux path is `~/.local/state/tern/plugin-data/monitern/`. If Tern uses a custom state directory, locate `plugin-data/monitern` there.

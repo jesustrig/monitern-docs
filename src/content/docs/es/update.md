@@ -5,7 +5,7 @@ description: "Protege el histórico antes de sustituir el plugin."
 
 ## Hacer una copia de seguridad
 
-La versión 1.0.1 reorganiza el código. Desde la 1.0.0 no necesitas migrar datos. Aun así, conserva una copia.
+[MoniTern 1.0.2](https://github.com/jesustrig/monitern/releases/tag/v1.0.2) corrige el primer arranque y el guardado del histórico en Tern 1.0.8. También es compatible con Tern 1.0.7. No necesitas migrar datos, pero la actualización no recupera muestras que nunca llegaron a guardarse.
 
 1. Pausa el monitor. En **Ajustes → Almacenamiento**, guarda el lote pendiente. Cierra todos los bloques de MoniTern antes de copiar archivos.
 2. Copia el directorio de datos completo, no solo servers.json. La ruta habitual en Linux es `~/.local/state/tern/plugin-data/monitern/`. Si Tern usa otro directorio de estado, busca allí `plugin-data/monitern`.
